@@ -1,0 +1,58 @@
+
+.kpis {grid-area:metrics} .picture {grid-area:picture} .queue-panel {grid-area:queue}
+.detail-panel {grid-area:details} .replay {grid-area:replay}
+
+.frame {grid-template-columns:minmax(0,1fr);background:linear-gradient(90deg,var(--bg),var(--surface) 49%,var(--bg)); border-top:7px solid var(--accent)}
+nav {padding:12px 5vw;border-bottom:1px dashed var(--line);justify-content:space-between}
+.workspace {padding:26px 5vw}
+.topbar {background:var(--surface);padding:22px var(--pad);position:relative;border-block:1px dashed var(--accent);grid-template-columns:1fr max-content}
+.topbar h1{font-size:clamp(27px,4.2vw,54px)}
+.sheet {grid-template-columns:1.05fr 1.14fr .97fr;grid-template-areas:"metrics metrics metrics" "details picture picture" "replay queue queue"}
+.kpis {background:var(--surface);border-bottom:1px dashed var(--line)}
+.kpi {border-right:1px dashed var(--line)}
+.panel {border-style:dashed}
+.picture {border-width:0 0 1px}
+@media(max-width:860px){.topbar{grid-template-columns:1fr}.workspace{padding:16px}}
+@media print {nav,.controls,.operation-message,.filters,.export-action{display:none}.frame,.sheet{display:block;background:white;color:#222}.panel{margin-block:13px;break-inside:avoid}.table-scroll{max-height:none}}
+
+body {margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-ui); font-size:14px; min-width:0; font-size:15px;line-height:1.55}
+nav a:not(.brand) {color:#694911;text-decoration:underline;text-underline-offset:3px}
+.topbar .context {font-family:var(--font-num);font-size:15px}
+.controls {display:flex; flex-wrap:wrap; align-items:end; gap:8px; padding:10px 0;border-bottom:1px dashed #c6ae81}
+.controls .action {box-shadow:2px 2px 0 #cebb94}
+.controls label {display:grid; gap:5px; min-width:76px; color:var(--muted); font-size:12px; font-weight:700;color:#5f4925}
+.kpi span {font-size:12px; color:var(--muted); color:#675126;font-size:13px}
+.kpi strong {font:750 clamp(19px,2.6vw,34px)/1 var(--font-num); font-variant-numeric:tabular-nums; font-weight:900;color:#583b22}
+.picture canvas {height:194px;border-bottom:1px dashed #bdaa7d}
+.picture .caption {font-style:italic;color:#684e28}
+.queue-panel table {font-family:var(--font-num);font-size:14px}
+.queue-panel td {border-bottom:1px dashed #cfc0a4}
+.state-label {display:inline-block;font-size:12px; border:1px solid var(--line); padding:3px 5px; white-space:nowrap; border-style:dashed;padding:2px 8px}
+.tag-allocated {background:var(--accent-soft); color:var(--ink); border-color:var(--accent); color:#5b471c}
+.detail-panel .panel-title {border-bottom:1px dashed #b49d74;padding-bottom:8px}
+.detail-panel h3 {font-size:24px;color:#644a22}
+.ticket-values {display:grid; grid-template-columns:minmax(0,1fr) max-content; gap:7px 12px; margin:11px 0; font-size:13px;line-height:1.35}
+.replay strong {font-style:italic;color:#795220}
+.statusbar {display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 17px; padding:13px 0; font-size:12px; color:var(--muted); border-top:1px solid var(--line); margin-top:var(--gap); font-variant-numeric:tabular-nums; border-top-style:dashed;color:#675329}
+
+.preservation-stub {border-top:2px dashed #b28c55;position:relative;margin:13px -12px 0;padding:12px 13px;background:#f6ebd5}
+.preservation-stub::before {content:"";width:8px;height:8px;position:absolute;top:-5px;left:-1px;border-radius:50%;background:#b28c55}
+.preservation-stub h3 {font:700 17px/1.25 var(--font-display);color:#5c3d17}
+.preservation-stub dl {margin-top:6px;display:flex;flex-wrap:wrap;gap:8px 18px}
+.preservation-stub .scene-row {display:grid;grid-auto-flow:column;gap:6px;align-items:baseline}
+.preservation-stub dt {font-family:var(--font-num);font-size:13px;color:#765322}
+.preservation-stub dd {margin:0;font-size:16px;color:#47351b;font-weight:700}
+@media print {.preservation-stub{background:white;color:#332510;break-inside:avoid}}
+
+.controls .action:first-of-type {border-bottom:3px solid #6d430e}
+.controls .secondary {border-color:#b99a69}
+.controls input {background:#fff5dd}
+.queue-panel .row-button:hover {color:#90601e}
+.queue-panel .panel-title span {font-family:var(--font-num);font-size:15px;color:#806440}
+.queue-panel .filters label {font-family:var(--font-num);font-size:13px}
+.detail-panel .ticket-values {border-bottom:1px dashed #cab388;padding-bottom:9px}
+.detail-panel .decision-note {border:1px dashed #c29779;padding:6px;background:#fcecd7}
+.model-paper p {color:#685035}
+.model-paper ul li {border-top:1px dashed #cbb997}
+.nav-item {letter-spacing:.04em}
+#release_version {color:#714916;font-variant-numeric:tabular-nums}

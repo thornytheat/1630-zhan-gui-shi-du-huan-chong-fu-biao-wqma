@@ -1,0 +1,6 @@
+:root {
+  --bg:#eee5d3; --surface:#fff8e8; --ink:#312716; --muted:#6c5835; --line:#cbbd9c;
+  --accent:#8d5d16; --accent-soft:#e8d4a9; --warning:#873d30; --button-text:#fff8e8;
+  --font-ui:"Kaiti SC", "Songti SC", Georgia, serif; --font-display:"Songti SC", Georgia, serif; --font-num:Baskerville, Georgia, serif;
+  --radius:2px; --pad:26px; --gap:22px; --row:36px; --control:38px;
+}
