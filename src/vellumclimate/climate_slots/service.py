@@ -2,6 +2,18 @@ from collections import Counter
 from dataclasses import replace
 
 from .allocation import reservations
+from ..gallery_variance.omissions import (
+    build_omission_review,
+    dispatch_review,
+    is_closed_missed_dispatch,
+    missed_dispatch_audit,
+    missed_dispatch_review,
+    omission_audit,
+    receipt_review,
+    review_missed_dispatches,
+    review_omissions,
+    share_exceeds_limit,
+)
 from .contracts import Allocation
 from .domain import project_request, resource_limit
 from .operations import operational_check, summarize_workload

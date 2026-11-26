@@ -4,6 +4,18 @@ from dataclasses import replace
 from ..display_readings.service import known_labels
 from ..humidity_smoother.service import score
 from ..settings import METRIC_LABEL, TARGET
+from ..gallery_variance.omissions import (
+    build_omission_review,
+    dispatch_review,
+    is_closed_missed_dispatch,
+    missed_dispatch_audit,
+    missed_dispatch_review,
+    omission_audit,
+    receipt_review,
+    review_missed_dispatches,
+    review_omissions,
+    share_exceeds_limit,
+)
 from .contracts import Assessment, Folds, Paired, ScoreCard
 from .evaluation import apply_calibration, calibrate, evaluate, percentile
 
@@ -100,7 +112,7 @@ def backcheck(signals, intake, bounds, model):
         and len(calibration) >= 16
         and overall["observed_support"] >= 16
     )
-    return Assessment(steps, radius, gate, report)
+    return Assessment(steps, radius, gate, report, tuple(evidence))
 
 
 def score_card(model, assessment, signal):

@@ -12,6 +12,11 @@ GROUPS = ("纸本手稿", "织物柜", "木雕柜", "封闭暂存柜")
 SIGNAL_NAMES = ("rh_deviation", "envelope_gap", "buffer_age", "air_exchange")
 WATCH_FEATURE = "rh_deviation"
 METRIC_LABEL = "平均绝对误差"
+ACTION_THRESHOLD = 4.0
+# 现行复标门槛：预测湿度偏离超过 4 % RH 才形成正的处置收益。
+RELABEL_THRESHOLD = ACTION_THRESHOLD
+OMISSION_REVIEW_NUMERATOR = 1
+OMISSION_REVIEW_DENOMINATOR = 5
 FIELD_LABELS = {
     "current_rh": "当前相对湿度 %",
     "setpoint": "目标湿度 %",

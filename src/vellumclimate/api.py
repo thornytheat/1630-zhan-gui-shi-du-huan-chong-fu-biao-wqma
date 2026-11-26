@@ -34,6 +34,13 @@ SECTIONS = {
     "exhibit_holdout": "replay",
     "gallery_variance": "shift",
     "climate_slots": "resources",
+    "dispatch_audit": "dispatch_audit",
+    "dispatch_review": "dispatch_audit",
+    "missed_dispatch": "missed_dispatch",
+    "missed_dispatch_review": "missed_dispatch",
+    "omission_audit": "omission_review",
+    "omission_review": "omission_review",
+    "receipt_audit": "dispatch_audit",
 }
 Capacity = Annotated[int, Query(ge=0, le=100)]
 Snapshot = Annotated[int, Query(ge=70, le=36_500)]

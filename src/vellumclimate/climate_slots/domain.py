@@ -1,5 +1,6 @@
 from math import ceil
 
+from .. import settings
 from ..settings import ACTION_LABEL, FIELD_BOUNDS
 from .contracts import Request
 
@@ -17,7 +18,9 @@ def project_request(card, gate, calendar_day=None) -> Request:
     fragile = values["fragile"]
     score = card.estimate if gate.allowed else card.prior
     blocked = fragile >= 1 and visiting < 50
-    priority = max(0, score - 4) * (1 + 0.55 * fragile) * (1 + buffer_days / 140)
+    priority = max(0, score - settings.ACTION_THRESHOLD) * (
+        1 + 0.55 * fragile
+    ) * (1 + buffer_days / 140)
     units = 1 + int(fragile > 0) + int(buffer_days > 62)
     status = "candidate"
     reason = "RULE_ELIGIBLE"

@@ -27,6 +27,7 @@ class Assessment:
     radius: float | None
     test_passed: bool
     report: dict
+    rows: tuple[Paired, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -3,6 +3,21 @@ from collections import defaultdict
 from ..settings import CRITICAL_FIELDS, GROUPS, WATCH_FEATURE
 from .diagnostics import readiness, shift_alerts
 from .contracts import Check, DriftReport, Gate
+from .omissions import (
+    OmissionCohort,
+    OmissionReport,
+    PendingCase,
+    build_omission_review,
+    dispatch_review,
+    is_closed_missed_dispatch,
+    missed_dispatch_audit,
+    missed_dispatch_review,
+    omission_audit,
+    receipt_review,
+    review_missed_dispatches,
+    review_omissions,
+    share_exceeds_limit,
+)
 from .population import compare, extreme_signal, missing_rate
 
 

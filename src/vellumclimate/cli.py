@@ -28,6 +28,13 @@ def _arguments():
                     "replay",
                     "shift",
                     "resources",
+                    "dispatch_audit",
+                    "dispatch_review",
+                    "missed_dispatch",
+                    "missed_dispatch_review",
+                    "omission_audit",
+                    "omission_review",
+                    "receipt_audit",
                 ],
             )
         elif verb == "export":

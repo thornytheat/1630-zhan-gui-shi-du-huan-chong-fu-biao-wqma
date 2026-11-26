@@ -8,7 +8,8 @@ from .roster import build_schedule, handover_notes
 
 
 def compile_delivery(
-    *, snapshot, plan, intake, assessment, drift, model, signals, details
+    *, snapshot, plan, intake, assessment, drift, model, signals, details,
+    dispatch_audit=None,
 ):
     verify(plan)
     states, causes, groups = counts(plan)
@@ -57,6 +58,9 @@ def compile_delivery(
             "manual_required": drift.blocked,
             "groups": {key: asdict(value) for key, value in drift.groups.items()},
         },
+        "dispatch_audit": dispatch_audit,
+        "omission_review": dispatch_audit,
+        "missed_dispatch_review": dispatch_audit,
         "signal_ranges": signals,
         "row_evidence": details,
         "decisions": [asdict(item) for item in plan.decisions],
@@ -72,11 +76,23 @@ def compile_delivery(
 
 
 def evidence(report: dict, step: str):
+    audit = report.get("dispatch_audit")
     return {
         "ingestion": report["intake"],
         "features": report["signal_ranges"],
         "model": report["model"],
-        "replay": report["evaluation"],
-        "shift": report["drift"],
-        "resources": {"used": report["resource"], "summary": report["summary"]},
+        "replay": {**report["evaluation"], "dispatch_audit": audit},
+        "shift": {**report["drift"], "dispatch_audit": audit},
+        "dispatch_audit": audit,
+        "dispatch_review": audit,
+        "missed_dispatch": audit,
+        "missed_dispatch_review": audit,
+        "omission_audit": audit,
+        "omission_review": audit,
+        "receipt_audit": audit,
+        "resources": {
+            "used": report["resource"],
+            "summary": report["summary"],
+            "dispatch_audit": audit,
+        },
     }[step]

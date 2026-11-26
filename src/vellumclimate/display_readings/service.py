@@ -110,6 +110,13 @@ def stage(packet: dict, as_of: int) -> Intake:
                         "重复结案回执",
                         len(same_day) - 1,
                     )
+            if available == as_of:
+                reject(
+                    "LABEL_LATE",
+                    "outcome",
+                    case_id,
+                    "回执在快照日当天确认，不进入当日派单",
+                )
     entries = tuple(
         sorted(accepted.values(), key=lambda item: (item.day, item.case_id))
     )
